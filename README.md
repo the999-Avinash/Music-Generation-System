@@ -1,4 +1,8 @@
-# 🎵 Music Generation System
+# Music Generation System | Applied AI
+
+> React and Python/Flask project exploring machine learning for musical note analysis and MIDI generation.
+
+**Status:** Project documentation describes the implementation; runtime behavior, tests and deployment have not been independently verified.
 
 A comprehensive music generation system with **synthwave-themed frontend** and **ML-powered backend** that transforms musical notes into realistic compositions.
 
@@ -186,7 +190,7 @@ Add new styles in `backend/music_generator.py`:
 
 ## 📄 License
 
-MIT License - Feel free to use and modify!
+Consult the repository license file, if available, for applicable terms.
 
 ## 🤝 Contributing
 
