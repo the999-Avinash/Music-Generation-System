@@ -33,6 +33,9 @@ Style Selection      MIDI Output
 
 ## 🚀 Quick Start
 
+**Source layout:** The application is currently stored in `Music Generation.zip`, with the project under `NoteCrafter-main/`. Extract the archive and enter that folder before running the commands below. GitHub Actions validates archive integrity, expected source files, Python syntax and the React production build. API behavior, ML quality and deployment are separate, unverified checks.
+
+
 ### Prerequisites
 - **Node.js** (v14+) for frontend
 - **Python** (v3.8+) for backend

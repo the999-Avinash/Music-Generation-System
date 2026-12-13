@@ -1,0 +1,37 @@
+name: Archived application checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and unpack archive
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          with ZipFile('Music Generation.zip') as z:
+              assert z.testzip() is None, 'Corrupt ZIP member'
+              for entry in z.infolist():
+                  p = PurePosixPath(entry.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in entry.filename
+              z.extractall('verified-source')
+          root = Path('verified-source/NoteCrafter-main')
+          for name in ('package.json', 'package-lock.json', 'src/App.js', 'backend/app.py', 'backend/note_parser.py', 'backend/requirements.txt'):
+              assert (root / name).is_file(), name
+          PY
+      - name: Python syntax checks
+        run: python -m compileall -q verified-source/NoteCrafter-main/backend
+      - name: Frontend production build
+        working-directory: verified-source/NoteCrafter-main
+        run: |
+          npm ci
+          npm run build
